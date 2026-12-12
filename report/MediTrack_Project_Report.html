@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack – Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #111827;
+      background: #e5e7eb;
+      line-height: 1.5;
+      font-size: 11.5pt;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 10mm auto;
+      background: #ffffff;
+      padding: 10mm;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        width: 100%;
+        min-height: 273mm;
+        max-height: 273mm;
+        margin: 0;
+        padding: 4mm;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+
+    .frame {
+      border: 2.5px solid #111827;
+      padding: 3px;
+      height: 100%;
+      min-height: 263mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame-inner {
+      border: 1px solid #111827;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .banner {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 2px solid #0f4c75;
+      height: 21mm;
+      background: #ffffff;
+    }
+
+    .banner-left {
+      flex: 1.15;
+      padding: 4mm 5mm;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f766e, #0f4c75);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-weight: 800;
+      font-size: 15pt;
+      flex-shrink: 0;
+    }
+
+    .banner-title {
+      font-family: Arial, sans-serif;
+      line-height: 1.15;
+    }
+
+    .banner-title .inst {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #8b1e1e;
+      letter-spacing: 0.4px;
+    }
+
+    .banner-title .sub {
+      font-size: 7.5pt;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .banner-right {
+      flex: 1;
+      background: #0f4c75;
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6mm;
+      font-family: Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .content {
+      padding: 5.5mm 7mm 4mm;
+      flex: 1;
+    }
+
+    h1.section-title {
+      color: #0369a1;
+      font-size: 17pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+
+    h2.sub-title {
+      color: #111827;
+      font-size: 12pt;
+      font-weight: 700;
+      margin: 10px 0 4px 0;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+      text-align: justify;
+      font-size: 11pt;
+    }
+
+    ul, ol {
+      margin: 4px 0 8px 20px;
+      padding: 0;
+      font-size: 11pt;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 10px;
+      font-size: 10.2pt;
+    }
+
+    th, td {
+      border: 1px solid #111827;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    /* Cover Page */
+    .cover-body {
+      padding: 12mm 10mm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .cover-main-heading {
+      color: #991b1b;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin: 4px 0 18px;
+    }
+
+    .cover-label {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin: 10px 0 4px;
+    }
+
+    .cover-project-title {
+      color: #1e3a8a;
+      font-size: 16pt;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    .cover-course {
+      color: #1e3a8a;
+      font-size: 13pt;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .submitted-heading {
+      color: #991b1b;
+      font-size: 13pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 12px;
+    }
+
+    .student-row {
+      display: flex;
+      justify-content: space-around;
+      font-weight: 700;
+      font-size: 12pt;
+      margin: 8px 0 18px;
+    }
+
+    .cover-dept {
+      color: #991b1b;
+      font-size: 14pt;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .page-footer {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #6b7280;
+      padding: 2mm 6mm 3mm;
+      font-family: Arial, sans-serif;
+    }
+
+    .arch-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 8px;
+      margin: 8px 0 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">[YOUR INSTITUTE / COLLEGE NAME]</div>
+              <div class="sub">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+            </div>
+          </div>
+          <div class="banner-right">MINI PROJECT REPORT</div>
+        </div>
+
+        <div class="cover-body">
+          <div>
+            <div class="cover-main-heading">ACTIVITY-BASED ASSESSMENT</div>
+            <div class="cover-label">Mini Project Title</div>
+            <div class="cover-project-title">MediTrack – Personal Medicine &amp; Health Reminder System</div>
+
+            <div class="cover-label">Course / Subject</div>
+            <div class="cover-course">React and Node JS Lab (Full-Stack Web Development)</div>
+          </div>
+
+          <div>
+            <div class="submitted-heading">Submitted by</div>
+            <div class="student-row">
+              <span>ARSHAD KHAN</span>
+              <span>[USN / ROLL NO]</span>
+            </div>
+            <div class="cover-label" style="margin-top: 14px;">Semester / Section: [V SEM / CSE]</div>
+          </div>
+
+          <div>
+            <div class="cover-label">Under the Guidance of</div>
+            <div style="font-size: 12.5pt; font-weight: 700;">[Prof. / Guide Name]</div>
+
+            <div class="cover-dept">Department of Computer Science and Engineering</div>
+            <div class="cover-dept" style="margin-top: 6px;">AY : 2026–27</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: PROBLEM STATEMENT & INTRODUCTION ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">PROBLEM STATEMENT &amp; INTRO</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Problem Statement</h1>
+          <p>The existing manual medicine management process faces several everyday challenges:</p>
+          <ul>
+            <li>Forgetting to take prescribed medicines at the correct scheduled time.</li>
+            <li>Difficulty managing multiple medicines across morning, afternoon, evening, and night routines.</li>
+            <li>Losing track of how many tablets, capsules, or doses are remaining in stock.</li>
+            <li>Lack of a proper record of medicines taken or missed over days and weeks.</li>
+            <li>Difficulty coordinating medicine schedules and checkup details for multiple family patients.</li>
+            <li>Absence of automated low-stock alerts before critical medicines run out.</li>
+          </ul>
+          <p>
+            Therefore, a centralized digital solution is required to make daily medication tracking
+            more reliable, organized, and convenient.
+          </p>
+
+          <h1 class="section-title" style="margin-top: 14px;">INTRODUCTION</h1>
+          <p>
+            In everyday life, individuals managing chronic conditions, post-operative recovery, or
+            routine supplements often take multiple medicines at different times of the day. For example,
+            a patient may take one tablet before breakfast, another after lunch, and a third before
+            bedtime. Remembering exact timings, meal instructions, and remaining stock manually can
+            lead to missed doses or accidental shortages.
+          </p>
+          <p>
+            Traditional reminder methods depend on handwritten notes, pillboxes, or generic phone
+            alarms that only ring without recording whether a dose was actually taken or how much
+            stock remains. Over several weeks, patients and caregivers lack visibility into medication
+            adherence patterns.
+          </p>
+          <p>
+            To overcome these problems, <strong>MediTrack – Personal Medicine &amp; Health Reminder System</strong>
+            is developed as a full-stack web application using React.js, Node.js, Express.js, and MongoDB.
+            MediTrack combines medicine scheduling, active due-time reminders, automatic stock deduction
+            with low-stock alerts, patient directory management, and taken/missed medication history in
+            one unified platform.
+          </p>
+        </div>
+        <div class="page-footer">Page 2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: OBJECTIVES, SCOPE & ADVANTAGES ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">OBJECTIVES &amp; SCOPE</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">OBJECTIVES, SCOPE AND ADVANTAGES</h1>
+
+          <h2 class="sub-title">OBJECTIVES</h2>
+          <p>
+            The main objective of MediTrack is to build a secure, user-friendly web application that
+            reduces missed doses and simplifies personal and family medicine management.
+          </p>
+          <p>The specific objectives are:</p>
+          <ol>
+            <li>To provide secure user registration, JWT authentication, and multi-profile switching.</li>
+            <li>To allow users to add, edit, and delete medicine details with custom timing slots and meal instructions.</li>
+            <li>To display a centralized User Dashboard showing today's schedule, progress, and upcoming doses.</li>
+            <li>To implement a Reminder System with live due-time alerts, snooze controls, and toggle options.</li>
+            <li>To track remaining medicine stock with automatic deduction when doses are marked taken.</li>
+            <li>To trigger low-stock and critical-stock alerts with quick refill logging.</li>
+            <li>To maintain a filterable Medication History of taken and missed doses with adherence metrics.</li>
+            <li>To manage a Patients Directory storing conditions, allergies, assigned medicines, and checkup dates.</li>
+            <li>To build a responsive interface accessible across desktop, tablet, and mobile devices.</li>
+          </ol>
+
+          <h2 class="sub-title">Scope of the Project</h2>
+          <p>MediTrack serves as an end-to-end personal and caregiver medication management platform. Its scope includes:</p>
+          <ul>
+            <li>Account registration, login, and health profile management.</li>
+            <li>Full CRUD operations for medicines, daily timing slots, and patient records.</li>
+            <li>Marking scheduled doses as Taken or Missed and viewing daily adherence progress.</li>
+            <li>Monitoring stock levels, calculating estimated days of supply, and recording refills.</li>
+            <li>Filtering past medication logs by medicine name, status, and date range.</li>
+          </ul>
+
+          <h2 class="sub-title">Advantages</h2>
+          <ul>
+            <li>Reduces the risk of forgetting scheduled medicines or running out of essential stock.</li>
+            <li>Combines scheduling, reminders, stock tracking, patient records, and history in one place.</li>
+            <li>Automates stock updates whenever a dose is marked as taken.</li>
+            <li>Provides real-time adherence insights and low-stock warnings at a glance.</li>
+          </ul>
+        </div>
+        <div class="page-footer">Page 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: EXISTING VS PROPOSED SYSTEM ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">SYSTEM ANALYSIS</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Existing System and Proposed System</h1>
+
+          <h2 class="sub-title">Existing System</h2>
+          <p>
+            In traditional routines, people rely on manual or disconnected methods to remember their
+            medications. Common practices include paper prescription slips, basic mobile phone alarms,
+            sticky notes, or remembering tablet counts by memory. These approaches fail to record
+            whether a dose was taken and provide no warning before stock runs out.
+          </p>
+
+          <h2 class="sub-title">Limitations of the Existing System</h2>
+          <ol>
+            <li>No centralized record of multiple medicines, dosages, and meal instructions.</li>
+            <li>Basic alarms do not log taken or missed dose history.</li>
+            <li>Manual tablet counting frequently causes unexpected stockouts.</li>
+            <li>Difficult to calculate overall medication adherence over weeks.</li>
+            <li>No structured directory for tracking multiple family patients and allergies.</li>
+            <li>Updating or editing changing prescriptions on paper is error-prone.</li>
+          </ol>
+
+          <h2 class="sub-title">Proposed System</h2>
+          <p>
+            MediTrack introduces a full-stack web platform that organizes schedules, active reminders,
+            inventory counts, patient profiles, and adherence logs in one place. The React frontend
+            communicates with a separate Node.js and Express.js REST API backed by MongoDB (with
+            automatic local JSON persistence fallback).
+          </p>
+
+          <h2 class="sub-title">Comparison Between Existing and Proposed Systems</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Existing System</th>
+                <th>MediTrack (Proposed System)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Paper prescriptions &amp; memory</td>
+                <td>Centralized MongoDB / persistent digital records</td>
+              </tr>
+              <tr>
+                <td>Generic phone alarms without logs</td>
+                <td>Interactive reminders with Taken / Snooze logging</td>
+              </tr>
+              <tr>
+                <td>Manual counting of remaining tablets</td>
+                <td>Automatic stock deduction &amp; low-stock alerts</td>
+              </tr>
+              <tr>
+                <td>No historical adherence tracking</td>
+                <td>Filterable Medication History &amp; adherence percentage</td>
+              </tr>
+              <tr>
+                <td>Single-person static notes</td>
+                <td>Multi-patient directory &amp; multi-profile authentication</td>
+              </tr>
+              <tr>
+                <td>Difficult schedule updates</td>
+                <td>Full CRUD forms for editing medicines and refills</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="page-footer">Page 4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: TECHNOLOGIES USED ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">TECHNOLOGY STACK</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">TECHNOLOGIES USED</h1>
+
+          <h2 class="sub-title">&rarr; Frontend Technologies (<code>frontend/</code>)</h2>
+          <p><strong>HTML5 &amp; CSS3:</strong> Used to structure the application layout and build a clean, medical-grade responsive UI using CSS Grid, Flexbox, and custom variables.</p>
+          <p><strong>JavaScript (ES6+):</strong> Handles interactive UI logic, countdown calculations, browser notifications, and REST API communication.</p>
+          <p><strong>React.js (v18.3) &amp; React Router (v6):</strong> Used to build reusable components, protected routes, authentication context, and dynamic state-driven pages bundled with Vite.</p>
+          <p><strong>Lucide React:</strong> Provides crisp vector icons for medicines, reminders, stock alerts, patients, and navigation.</p>
+
+          <h2 class="sub-title">&rarr; Backend Technologies (<code>backend/</code>)</h2>
+          <p><strong>Node.js:</strong> Server-side JavaScript runtime executing the independent backend API service on port 5000.</p>
+          <p><strong>Express.js (v4.21):</strong> Provides modular REST API routes (<code>/api/auth</code>, <code>/api/medicines</code>, <code>/api/doses</code>, <code>/api/patients</code>, <code>/api/dashboard</code>) and CORS handling.</p>
+          <p><strong>JWT &amp; bcryptjs:</strong> Secures user authentication via hashed passwords and stateless JSON Web Tokens.</p>
+
+          <h2 class="sub-title">&rarr; Database &amp; Persistence</h2>
+          <p>
+            <strong>MongoDB &amp; Mongoose (v8.9):</strong> Stores structured schemas for users, medicines, patients,
+            dose logs, and stock logs. A unified store adapter automatically falls back to persistent
+            JSON storage (<code>backend/data/db.json</code>) when no local MongoDB instance is running.
+          </p>
+
+          <h2 class="sub-title">&rarr; Development Tools</h2>
+          <ul>
+            <li><strong>Visual Studio Code</strong> – Code editor for frontend and backend development.</li>
+            <li><strong>npm</strong> – Independent package management for <code>frontend/</code> and <code>backend/</code>.</li>
+            <li><strong>Vite Dev Server</strong> – Fast development bundling and API proxying on port 5173.</li>
+            <li><strong>Git &amp; GitHub</strong> – Version control and source code management.</li>
+          </ul>
+        </div>
+        <div class="page-footer">Page 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: SYSTEM REQUIREMENTS ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">SYSTEM REQUIREMENTS</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">SYSTEM REQUIREMENTS</h1>
+
+          <h2 class="sub-title">Hardware Requirements</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 35%;">Component</th>
+                <th>Minimum Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Processor</td>
+                <td>Intel Core i3 or equivalent dual-core processor</td>
+              </tr>
+              <tr>
+                <td>RAM</td>
+                <td>4 GB minimum (8 GB recommended)</td>
+              </tr>
+              <tr>
+                <td>Storage</td>
+                <td>10 GB available disk space</td>
+              </tr>
+              <tr>
+                <td>Display</td>
+                <td>Standard monitor (1280 &times; 720 or higher)</td>
+              </tr>
+              <tr>
+                <td>Network</td>
+                <td>Localhost or internet connection for package installation / MongoDB Atlas</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 class="sub-title" style="margin-top: 16px;">Software Requirements</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 35%;">Software</th>
+                <th>Technology / Version</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Operating System</td>
+                <td>Windows 10/11, Linux, or macOS</td>
+              </tr>
+              <tr>
+                <td>Frontend Framework</td>
+                <td>React.js 18.3 + Vite 6 + React Router 6</td>
+              </tr>
+              <tr>
+                <td>Backend Runtime &amp; Framework</td>
+                <td>Node.js + Express.js 4.21</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>MongoDB (Mongoose 8.9) / Local JSON Datastore Fallback</td>
+              </tr>
+              <tr>
+                <td>Authentication</td>
+                <td>JSON Web Token (jsonwebtoken) + bcryptjs</td>
+              </tr>
+              <tr>
+                <td>Code Editor</td>
+                <td>Visual Studio Code</td>
+              </tr>
+              <tr>
+                <td>Web Browser</td>
+                <td>Google Chrome, Microsoft Edge, or Mozilla Firefox</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="page-footer">Page 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 7: SYSTEM ARCHITECTURE ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">SYSTEM ARCHITECTURE</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">System Architecture</h1>
+          <p>MediTrack follows a cleanly separated Client–Server full-stack architecture:</p>
+
+          <div class="arch-box">
+            <svg viewBox="0 0 680 230" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" style="font-family: Arial, sans-serif;">
+              <!-- Background Title -->
+              <text x="340" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">MediTrack Separated Frontend &amp; Backend Architecture</text>
+
+              <!-- Client Box -->
+              <rect x="20" y="40" width="175" height="115" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+              <text x="107" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">FRONTEND (Port 5173)</text>
+              <text x="107" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">React.js + Vite</text>
+              <text x="107" y="104" text-anchor="middle" font-size="9.5" fill="#334155">Dashboard, Medicines, Patients</text>
+              <text x="107" y="119" text-anchor="middle" font-size="9.5" fill="#334155">Reminders, Stock, History</text>
+              <text x="107" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="#0284c7">frontend/src/api.js</text>
+
+              <!-- Arrow 1 -->
+              <line x1="198" y1="82" x2="248" y2="82" stroke="#0f766e" stroke-width="2.2" />
+              <polygon points="248,77 258,82 248,87" fill="#0f766e" />
+              <text x="228" y="74" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f766e">HTTP + JWT</text>
+
+              <line x1="258" y1="114" x2="208" y2="114" stroke="#475569" stroke-width="2" />
+              <polygon points="208,109 198,114 208,119" fill="#475569" />
+              <text x="228" y="128" text-anchor="middle" font-size="8.5" fill="#475569">JSON API</text>
+
+              <!-- Server Box -->
+              <rect x="258" y="40" width="175" height="115" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+              <text x="345" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#115e59">BACKEND (Port 5000)</text>
+              <text x="345" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Node.js + Express</text>
+              <text x="345" y="104" text-anchor="middle" font-size="9.5" fill="#334155">/api/auth • /api/dashboard</text>
+              <text x="345" y="119" text-anchor="middle" font-size="9.5" fill="#334155">/api/medicines • /api/doses</text>
+              <text x="345" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f766e">/api/patients + Auth Middleware</text>
+
+              <!-- Arrow 2 -->
+              <line x1="435" y1="82" x2="485" y2="82" stroke="#1d4ed8" stroke-width="2.2" />
+              <polygon points="485,77 495,82 485,87" fill="#1d4ed8" />
+              <text x="465" y="74" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1d4ed8">Mongoose</text>
+
+              <line x1="495" y1="114" x2="445" y2="114" stroke="#475569" stroke-width="2" />
+              <polygon points="445,109 435,114 445,119" fill="#475569" />
+              <text x="465" y="128" text-anchor="middle" font-size="8.5" fill="#475569">Documents</text>
+
+              <!-- Database Box -->
+              <rect x="495" y="40" width="165" height="115" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+              <text x="577" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">DATABASE LAYER</text>
+              <text x="577" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">MongoDB / Store</text>
+              <text x="577" y="104" text-anchor="middle" font-size="9.5" fill="#334155">Users • Medicines • Patients</text>
+              <text x="577" y="119" text-anchor="middle" font-size="9.5" fill="#334155">DoseLogs • StockLogs</text>
+              <text x="577" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="#6d28d9">JSON Datastore Fallback</text>
+
+              <!-- Bottom Summary Strip -->
+              <rect x="20" y="172" width="640" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+              <text x="340" y="190" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">
+                Workflow: React UI sends authenticated JWT requests &rarr; Express validates &amp; applies stock/dose logic &rarr; Store persists data
+              </text>
+              <text x="340" y="205" text-anchor="middle" font-size="9" fill="#475569">
+                Auto-seeded profiles: arshad@gmail.com, ayesha@gmail.com, imran@gmail.com
+              </text>
+            </svg>
+          </div>
+
+          <h2 class="sub-title">Architecture Components</h2>
+          <ol>
+            <li><strong>User Interface (<code>frontend/</code>):</strong> React SPA providing Dashboard, Medicines, Patients, Reminders, Stock Tracker, History, and Health Profile views.</li>
+            <li><strong>Backend Server (<code>backend/</code>):</strong> Node.js and Express.js REST API handling JWT authentication, schedule expansion, dose logging, and stock adjustments.</li>
+            <li><strong>Database &amp; Storage Adapter:</strong> Mongoose ODM connected to MongoDB with automatic fallback to <code>backend/data/db.json</code>.</li>
+          </ol>
+
+          <h2 class="sub-title">Working Process</h2>
+          <ol>
+            <li>The user registers or logs into MediTrack using JWT authentication.</li>
+            <li>The Dashboard loads today's scheduled doses, upcoming reminder countdown, and low-stock alerts.</li>
+            <li>Users add/edit medicines with custom timing slots or manage patient records in the Patients Directory.</li>
+            <li>When a reminder triggers or a dose is marked Taken, the backend updates <code>DoseLog</code> and automatically deducts stock in <code>Medicine</code> and <code>StockLog</code>.</li>
+            <li>Past adherence and stock refills are reviewed anytime in Medication History and Stock Tracker.</li>
+          </ol>
+        </div>
+        <div class="page-footer">Page 7</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 8: MODULES OF THE PROJECT ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">PROJECT MODULES</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Modules of the Project</h1>
+          <p>MediTrack is organized into seven integrated functional modules:</p>
+
+          <h2 class="sub-title">1. Authentication &amp; Health Profile Module</h2>
+          <p>
+            Supports secure account registration, bcrypt password hashing, JWT login, editable health
+            metadata (age, blood group, phone, emergency contact), and quick switching between seeded
+            profiles (<code>arshad@gmail.com</code>, <code>ayesha@gmail.com</code>, <code>imran@gmail.com</code>).
+          </p>
+
+          <h2 class="sub-title">2. User Dashboard Module</h2>
+          <p>
+            Displays today's progress bar, active medicine count, low-stock alert count, overall
+            adherence rate, next upcoming dose banner with live countdown, interactive Taken/Missed
+            controls, and a Care Patients summary widget.
+          </p>
+
+          <h2 class="sub-title">3. Medicine Management Module</h2>
+          <p>
+            Enables adding, editing, searching, category filtering, and deleting medicines. Each medicine
+            supports multiple daily timing slots (Morning, Afternoon, Evening, Night), meal instructions,
+            start/end dates, stock thresholds, and doctor notes.
+          </p>
+
+          <h2 class="sub-title">4. Patients Directory Module</h2>
+          <p>
+            Maintains detailed profiles for 10+ patients (<code>PT-1001</code> to <code>PT-1010</code>)
+            including age, gender, blood group, medical condition, allergies, assigned medicines,
+            doctor details, checkup dates, adherence bars, and status filters (Active, Needs Attention, Stable).
+          </p>
+
+          <h2 class="sub-title">5. Reminder System Module</h2>
+          <p>
+            Monitors scheduled dose times every 30 seconds, requests browser notification permissions,
+            displays an interactive due-reminder toast with Mark Taken and Snooze buttons, and lets
+            users toggle reminders Active or Paused per medicine.
+          </p>
+
+          <h2 class="sub-title">6. Medicine Stock Tracking Module</h2>
+          <p>
+            Calculates estimated days of remaining supply, flags Low Stock and Critical items, offers
+            one-click refills (<code>+5</code>, <code>+10</code>, <code>+30</code>, or custom quantity),
+            and records every stock change in a Stock Activity Log.
+          </p>
+
+          <h2 class="sub-title">7. Medication History Module</h2>
+          <p>
+            Displays overall adherence KPIs (Taken, Missed, Total Logged) and a date-grouped schedule
+            timeline filterable by medicine, status, and date range.
+          </p>
+        </div>
+        <div class="page-footer">Page 8</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 9: DATABASE DESIGN & IMPLEMENTATION ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">DATABASE DESIGN</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Database Design and Implementation</h1>
+
+          <h2 class="sub-title">Database Overview</h2>
+          <p>
+            MongoDB (via Mongoose schemas) serves as the primary database for MediTrack, with an
+            automatic persistent JSON datastore fallback (<code>backend/data/db.json</code>). Five core
+            collections store all application data: <code>users</code>, <code>medicines</code>,
+            <code>patients</code>, <code>doselogs</code>, and <code>stocklogs</code>.
+          </p>
+
+          <h2 class="sub-title">Core Collections Structure</h2>
+          <table style="font-size: 9.4pt; margin: 5px 0 7px;">
+            <thead>
+              <tr>
+                <th style="width: 17%; padding: 4px 6px;">Collection</th>
+                <th style="width: 40%; padding: 4px 6px;">Key Fields</th>
+                <th style="padding: 4px 6px;">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 4px 6px;"><strong>User</strong></td>
+                <td style="padding: 4px 6px;"><code>_id, name, email, passwordHash, age, bloodGroup, phone, emergencyContact</code></td>
+                <td style="padding: 4px 6px;">Stores user credentials and personal health profile details.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px 6px;"><strong>Medicine</strong></td>
+                <td style="padding: 4px 6px;"><code>_id, userId, name, dosage, category, scheduleSlots[], startDate, endDate, stockQuantity, lowStockThreshold, unit, reminderEnabled</code></td>
+                <td style="padding: 4px 6px;">Stores prescribed medicines, timing slots, stock counts, and reminder flags.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px 6px;"><strong>Patient</strong></td>
+                <td style="padding: 4px 6px;"><code>_id, userId, patientCode, name, age, gender, bloodGroup, relation, condition, allergies[], assignedMedicines[], doctorName, nextCheckupDate, adherenceRate, status</code></td>
+                <td style="padding: 4px 6px;">Maintains multi-patient care profiles, allergies, and checkup schedules.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px 6px;"><strong>DoseLog</strong></td>
+                <td style="padding: 4px 6px;"><code>_id, userId, medicineId, medicineName, date, scheduledTime, slotLabel, status, takenAt</code></td>
+                <td style="padding: 4px 6px;">Records daily taken and missed dose history for adherence tracking.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4px 6px;"><strong>StockLog</strong></td>
+                <td style="padding: 4px 6px;"><code>_id, userId, medicineId, medicineName, change, previousStock, newStock, reason</code></td>
+                <td style="padding: 4px 6px;">Audits initial stock entries, dose deductions, and refill additions.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 class="sub-title" style="margin: 6px 0 3px;">Backend Implementation (CRUD &amp; Business Logic)</h2>
+          <p style="font-size: 10.5pt; margin-bottom: 3px;">The Node.js and Express.js backend exposes JWT-protected endpoints for CRUD operations:</p>
+          <ul style="font-size: 10.3pt; margin-top: 2px;">
+            <li><strong>Create:</strong> Register users, add medicines with slots, add patient profiles, and log refills.</li>
+            <li><strong>Read:</strong> Retrieve dashboard summaries, medicines, patient directory, stock logs, and history.</li>
+            <li><strong>Update:</strong> Edit medicine/patient details, toggle reminders, and mark doses Taken/Missed.</li>
+            <li><strong>Delete:</strong> Remove discontinued medicines or patient records cleanly.</li>
+          </ul>
+        </div>
+        <div class="page-footer">Page 9</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 10: UI, RESPONSIVE DESIGN & API ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">UI &amp; REST API</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">User Interface and Responsive Design</h1>
+
+          <h2 class="sub-title">User Interface Design</h2>
+          <p>
+            MediTrack features a clinical teal-and-slate interface designed for clarity and quick
+            daily interaction. Key UI components include the persistent sidebar navigation, live
+            clock topbar, hero next-dose banner, interactive dose checklists, modal forms for medicines
+            and patients, toast reminder alerts, and color-coded status badges.
+          </p>
+
+          <h2 class="sub-title">Responsive Web Design Features</h2>
+          <ul>
+            <li><strong>Desktop (&gt;960px):</strong> Two-column dashboard grid, multi-card medicine/patient grids, and sticky sidebar.</li>
+            <li><strong>Tablet (768px–960px):</strong> Adapts two-column dashboard sections into stacked views with balanced spacing.</li>
+            <li><strong>Mobile (&le;768px):</strong> Collapsible slide-out navigation drawer, single-column forms, and touch-friendly buttons.</li>
+          </ul>
+
+          <h2 class="sub-title">REST API Endpoints Summary</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 16%;">Method</th>
+                <th style="width: 34%;">Endpoint</th>
+                <th>Operation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>POST</td>
+                <td><code>/api/auth/register, /api/auth/login</code></td>
+                <td>Register new user or authenticate and issue JWT token</td>
+              </tr>
+              <tr>
+                <td>GET / PUT</td>
+                <td><code>/api/auth/me</code></td>
+                <td>Fetch or update logged-in user's health profile</td>
+              </tr>
+              <tr>
+                <td>GET / POST</td>
+                <td><code>/api/dashboard, /api/dashboard/seed-sample</code></td>
+                <td>Load today's schedule &amp; stats, or populate demo data</td>
+              </tr>
+              <tr>
+                <td>GET / POST</td>
+                <td><code>/api/medicines</code></td>
+                <td>Retrieve all medicines or add a new medicine</td>
+              </tr>
+              <tr>
+                <td>PUT / DELETE</td>
+                <td><code>/api/medicines/:id</code></td>
+                <td>Update medicine details/reminders or delete medicine</td>
+              </tr>
+              <tr>
+                <td>POST / GET</td>
+                <td><code>/api/medicines/:id/refill, /stock-logs</code></td>
+                <td>Add stock refill and retrieve stock activity history</td>
+              </tr>
+              <tr>
+                <td>POST / GET</td>
+                <td><code>/api/doses/mark, /api/doses/history</code></td>
+                <td>Mark dose taken/missed (auto-adjusts stock) &amp; query history</td>
+              </tr>
+              <tr>
+                <td>GET/POST/PUT/DEL</td>
+                <td><code>/api/patients, /api/patients/:id</code></td>
+                <td>Full CRUD management for patient records</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="page-footer">Page 10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 11: TESTING AND RESULTS ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">TESTING &amp; RESULTS</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Testing and Results</h1>
+
+          <h2 class="sub-title">Software Testing</h2>
+          <p>
+            End-to-end functional and API verification was performed to confirm that authentication,
+            CRUD operations, dose marking, stock deductions, patient management, and production frontend
+            builds operate accurately.
+          </p>
+
+          <h2 class="sub-title">Test Cases</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Test Case</th>
+                <th style="width: 48%;">Expected Result</th>
+                <th style="width: 18%;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Login with seeded account (<code>arshad@gmail.com</code>)</td>
+                <td>JWT issued; Dashboard loads 10 medicines &amp; 13 today's doses</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Switch user profiles (Ayesha &amp; Imran)</td>
+                <td>Loads profile-specific medicines, reminders, stock &amp; history</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Add, edit, and delete medicine</td>
+                <td>Medicine saved, updated, and removed via REST API</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Mark scheduled dose as Taken</td>
+                <td>DoseLog saved as taken; medicine stock automatically decrements by 1</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Trigger due reminder alert</td>
+                <td>Interactive reminder toast appears with Mark Taken &amp; Snooze options</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Refill medicine stock (+5 / +10 / custom)</td>
+                <td>Stock quantity increases and StockLog entry is recorded</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Filter Medication History</td>
+                <td>Displays 142+ logs filtered accurately by medicine, status, and dates</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Patient Directory CRUD (10 patients)</td>
+                <td>Patients listed, created (PT-1007+), edited, and deleted cleanly</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+              <tr>
+                <td>Production build (<code>vite build</code>)</td>
+                <td>Frontend bundles without errors into optimized HTML/CSS/JS</td>
+                <td><strong>Pass</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 class="sub-title">Results</h2>
+          <p>
+            The MediTrack application successfully delivers a unified platform for personal and family
+            medication tracking. All modules communicate seamlessly between the React frontend and the
+            Node.js/Express backend API with persistent storage.
+          </p>
+        </div>
+        <div class="page-footer">Page 11</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 12: CONCLUSION, FUTURE ENHANCEMENTS & REFERENCES ==================== -->
+  <section class="page">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-logo">M+</div>
+            <div class="banner-title">
+              <div class="inst">MEDITRACK</div>
+              <div class="sub">Personal Medicine &amp; Health Reminder System</div>
+            </div>
+          </div>
+          <div class="banner-right">CONCLUSION &amp; REFERENCES</div>
+        </div>
+
+        <div class="content">
+          <h1 class="section-title">Conclusion, Future Enhancements and References</h1>
+
+          <h2 class="sub-title">Conclusion</h2>
+          <p>
+            <strong>MediTrack – Personal Medicine &amp; Health Reminder System</strong> successfully
+            addresses the everyday problems of forgetting scheduled doses, managing multiple medicines,
+            and running out of stock unexpectedly. By combining a separated React.js frontend with a
+            Node.js, Express.js, and MongoDB backend, the project demonstrates practical full-stack
+            CRUD operations, JWT authentication, automated stock tracking, patient management, and
+            medication adherence analytics.
+          </p>
+          <p>
+            With responsive layouts and pre-seeded multi-profile datasets, MediTrack provides a
+            reliable, user-friendly solution beyond simple alarm apps and serves as a complete personal
+            medicine-management system.
+          </p>
+
+          <h2 class="sub-title">Future Enhancements</h2>
+          <ol>
+            <li><strong>SMS / Email / WhatsApp Alerts:</strong> Send automated dose and low-stock reminders when the browser is closed.</li>
+            <li><strong>Prescription OCR Upload:</strong> Scan paper prescriptions to auto-fill medicine names and dosages.</li>
+            <li><strong>Doctor Appointment Calendar:</strong> Full interactive calendar synced with patient next-checkup dates.</li>
+            <li><strong>PDF / CSV Adherence Export:</strong> Export monthly medication history reports to share with doctors.</li>
+            <li><strong>Pharmacy Refill Integration:</strong> One-click reorder links when stock drops below threshold.</li>
+            <li><strong>Cloud Deployment:</strong> Host frontend on Vercel/Netlify and backend with MongoDB Atlas for anywhere access.</li>
+          </ol>
+
+          <h2 class="sub-title">References</h2>
+          <ol>
+            <li>React Official Documentation – <code>https://react.dev/</code></li>
+            <li>Node.js Official Documentation – <code>https://nodejs.org/docs/</code></li>
+            <li>Express.js Documentation – <code>https://expressjs.com/</code></li>
+            <li>MongoDB &amp; Mongoose Documentation – <code>https://www.mongodb.com/docs/</code> &amp; <code>https://mongoosejs.com/</code></li>
+            <li>Vite Build Tool Guide – <code>https://vite.dev/</code></li>
+            <li>MDN Web Docs (HTML, CSS, Notifications API) – <code>https://developer.mozilla.org/</code></li>
+          </ol>
+        </div>
+        <div class="page-footer">Page 12</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
