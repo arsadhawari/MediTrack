@@ -4,7 +4,11 @@ function resolveApiBase() {
 
   const host = import.meta.env.VITE_API_HOST;
   if (host) {
-    const base = host.startsWith('http') ? host : `https://${host}`;
+    const fullHost =
+      host.includes('.') || host.startsWith('http') || host.startsWith('localhost')
+        ? host
+        : `${host}.onrender.com`;
+    const base = fullHost.startsWith('http') ? fullHost : `https://${fullHost}`;
     return `${base.replace(/\/$/, '')}/api`;
   }
 
