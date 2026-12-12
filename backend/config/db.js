@@ -22,7 +22,7 @@ async function connectDatabase() {
   const targetUri = uri || 'mongodb://127.0.0.1:27017/meditrack';
   connectPromise = mongoose
     .connect(targetUri, {
-      serverSelectionTimeoutMS: 2500
+      serverSelectionTimeoutMS: uri ? 10000 : 2500
     })
     .then(() => {
       isMongoConnected = true;
